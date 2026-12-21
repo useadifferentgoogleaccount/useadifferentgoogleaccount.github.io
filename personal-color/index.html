@@ -65,7 +65,34 @@ $('prevBtn').onclick=()=>select(current-1);$('nextBtn').onclick=$('nextOverlay')
 function avg(items){let vals=items.map(score).filter(Boolean);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0}
 function groupScores(){return groups.map((g,i)=>({g,score:avg(all.filter(x=>x.gi===i)),count:all.filter(x=>x.gi===i&&score(x)).length})).filter(x=>x.count).sort((a,b)=>b.score-a.score)}
 function resultColor(x){return '<div class="result-color"><i style="background:'+x.hex+'"></i><span>'+x.name+'</span></div>'}
-function showResult(){let ranked=groupScores();if(!ranked.length){alert('먼저 색상에 별점을 매겨 주세요.');return}let top=ranked[0],second=ranked[1],bestSeason=top.g.season;let seasonGroups=ranked.filter(x=>x.g.season===bestSeason);let best=all.filter(x=>x.gi===groups.indexOf(top.g)).sort((a,b)=>score(b)-score(a));let high=all.filter(x=>score(x)>=4).sort((a,b)=>score(b)-score(a));let low=all.filter(x=>score(x)>0&&score(x)<=2).sort((a,b)=>score(a)-score(b));let clothes=(high.length?high:best).slice(0,6);let hairMap={'봄':['허니 브라운','골드 브라운','피치 브라운','라이트 카퍼'],'여름':['애쉬 브라운','로즈 브라운','쿨 베이지','모브 브라운'],'가을':['초코 브라운','카멜 브라운','시나몬 브라운','올리브 브라운'],'겨울':['블루 블랙','쿨 다크 브라운','플럼 브라운','버건디'],'중립':['내추럴 브라운','그레이지 브라운','소프트 초코','뉴트럴 베이지'],'무채색':['내추럴 블랙','쿨 다크 브라운','애쉬 블랙','차콜 브라운']};let hairHex={'봄':['#B77A42','#9A613B','#C18A61','#B86C45'],'여름':['#806B68','#9A6C76','#B19B8A','#786477'],'가을':['#65432F','#8A5938','#A65F3C','#656044'],'겨울':['#171A22','#3E302F','#593D52','#632D3D'],'중립':['#76513A','#96857B','#60493C','#A68C78'],'무채색':['#1C1A19','#413633','#393B3D','#59483F']};let family=bestSeason==='중립'?'중립':bestSeason==='무채색'?'무채색':bestSeason;let hair=(hairMap[family]||hairMap['중립']).map((n,i)=>({name:n,hex:hairHex[family][i]}));$('resultTitle').textContent=top.g.name+' 계열이 가장 높은 평가를 받았어요';$('resultDesc').textContent='평가한 '+Object.keys(ratings).length+'개 색상에서 '+top.g.name+' 평균 '+top.score.toFixed(1)+'점으로 가장 높았습니다. '+(second?'다음으로는 '+second.g.name+'('+second.score.toFixed(1)+'점)':'다른 톤의 평가 데이터가 아직 적습니다.')+'. 아래 결과는 별점 경향을 요약한 참고 결과입니다.';$('scoreGrid').innerHTML=[['최고 톤',top.g.name],['평균 점수',top.score.toFixed(1)+'/5'],['평가 색상',Object.keys(ratings).length+'개'],['다음 후보',second?second.g.name:'데이터 부족']].map(a=>'<div class="score-card"><b>'+a[1]+'</b><span>'+a[0]+'</span></div>').join('');$('clothes').innerHTML=clothes.map(resultColor).join('')||'<p>추천할 평가 데이터가 부족해요.</p>';$('hair').innerHTML=hair.map(x=>'<div class="result-color"><i style="background:'+x.hex+'"></i><span>'+x.name+'</span></div>').join('');$('avoid').innerHTML=low.slice(0,6).map(resultColor).join('')||'<p class="muted-copy">낮은 점수로 평가한 색이 없어요.</p>';$('rankList').innerHTML=ranked.map(x=>'<div class="rank"><span>'+x.g.name+'</span><div class="bar"><i style="width:'+(x.score/5*100)+'%"></i></div><b>'+x.score.toFixed(1)+'</b></div>').join('');$('caveat').textContent='주의: 이 결과는 사용자가 매긴 주관적 별점을 단순 집계한 것입니다. 조명·화면 설정·메이크업·주변색·관찰자에 따라 달라질 수 있으며, 계절 타입을 확정하는 전문 퍼스널컬러 진단은 아닙니다. 특히 염색 색상은 추천 톤의 일반적 방향을 제시한 것이므로 실제 모발 색과 탈색 이력에 맞춰 선택하세요.';$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth'})}
+function showResult(){
+let ranked=groupScores();
+if(!ranked.length){alert('먼저 색상에 별점을 매겨 주세요.');return}
+let top=ranked[0],second=ranked[1],bestSeason=top.g.season;
+let high=all.filter(x=>score(x)>=4).sort((a,b)=>score(b)-score(a));
+let low=all.filter(x=>score(x)>0&&score(x)<=2).sort((a,b)=>score(a)-score(b));
+let best=all.filter(x=>x.gi===groups.indexOf(top.g)).sort((a,b)=>score(b)-score(a));
+let clothes=(high.length?high:best).slice(0,6);
+let hairMap={'봄':['허니 브라운','골드 브라운','피치 브라운','라이트 카퍼'],'여름':['애쉬 브라운','로즈 브라운','쿨 베이지','모브 브라운'],'가을':['초코 브라운','카멜 브라운','시나몬 브라운','올리브 브라운'],'겨울':['블루 블랙','쿨 다크 브라운','플럼 브라운','버건디'],'중립':['내추럴 브라운','그레이지 브라운','소프트 초코','뉴트럴 베이지'],'무채색':['내추럴 블랙','쿨 다크 브라운','애쉬 블랙','차콜 브라운']};
+let hairHex={'봄':['#B77A42','#9A613B','#C18A61','#B86C45'],'여름':['#806B68','#9A6C76','#B19B8A','#786477'],'가을':['#65432F','#8A5938','#A65F3C','#656044'],'겨울':['#171A22','#3E302F','#593D52','#632D3D'],'중립':['#76513A','#96857B','#60493C','#A68C78'],'무채색':['#1C1A19','#413633','#393B3D','#59483F']};
+let family=['봄','여름','가을','겨울'].includes(bestSeason)?bestSeason:(bestSeason==='무채색'?'무채색':'중립');
+let hair=(hairMap[family]||hairMap['중립']).map((n,i)=>({name:n,hex:hairHex[family][i]}));
+const profile={'봄 라이트':[0.9,0.9,0.45,0.2,0.25],'봄 브라이트':[0.9,0.7,0.95,0.25,0.8],'여름 라이트':[-0.9,0.95,0.35,0.15,0.25],'여름 뮤트':[-0.85,0.5,-0.65,0.45,0.25],'가을 라이트':[0.9,0.7,-0.35,0.3,0.3],'가을 뮤트':[0.9,0.35,-0.85,0.65,0.35],'가을 딥':[0.85,-0.75,0.25,0.95,0.7],'겨울 브라이트':[-0.95,0.45,0.95,0.65,0.95],'겨울 딥':[-0.9,-0.8,0.5,0.95,0.95],'뉴트럴':[0,0.5,-0.15,0.4,0.35],'화이트·블랙·그레이':[0,0,0,0.4,0.95]};
+let axes=[0,0,0,0,0],weight=0;
+ranked.forEach(({g,score:s,count})=>{let p=profile[g.name];if(!p)return;let w=count*s;weight+=w;p.forEach((v,i)=>axes[i]+=v*w)});
+axes=axes.map(v=>weight?Math.round((v/weight+1)*50):50);
+let axisNames=['웜 성향','밝은 색 선호','선명한 색 선호','깊은 색 선호','강한 대비 선호'];
+let axisText=axes.map((v,i)=>axisNames[i]+' '+v+'%').join(' · ');
+$('resultTitle').textContent=top.g.name+' 계열이 가장 높은 평가를 받았어요';
+$('resultDesc').textContent='평가한 '+Object.keys(ratings).length+'개 색상에서 '+top.g.name+' 평균 '+top.score.toFixed(1)+'점으로 가장 높았습니다. '+(second?'다음 후보는 '+second.g.name+'('+second.score.toFixed(1)+'점)입니다.':'다른 톤의 평가 데이터가 아직 적습니다.')+' 색상군별 평균 점수에 각 톤의 색채 특성을 반영해 성향도 함께 계산했어요.';
+$('scoreGrid').innerHTML=[['최고 톤',top.g.name],['평균 점수',top.score.toFixed(1)+'/5'],...axisNames.slice(0,2).map((n,i)=>[n,axes[i]+'%'])].map(a=>'<div class="score-card"><b>'+a[1]+'</b><span>'+a[0]+'</span></div>').join('');
+$('clothes').innerHTML=clothes.map(resultColor).join('')||'<p>추천할 평가 데이터가 부족해요.</p>';
+$('hair').innerHTML=hair.map(x=>'<div class="result-color"><i style="background:'+x.hex+'"></i><span>'+x.name+'</span></div>').join('');
+$('avoid').innerHTML=low.slice(0,6).map(resultColor).join('')||'<p class="muted-copy">낮은 점수로 평가한 색이 없어요.</p>';
+$('rankList').innerHTML=ranked.map(x=>'<div class="rank"><span>'+x.g.name+'</span><div class="bar"><i style="width:'+(x.score/5*100)+'%"></i></div><b>'+x.score.toFixed(1)+'</b></div>').join('')+'<div class="muted-copy" style="margin-top:12px"><b>색채 성향 지표</b><br>'+axisText+'</div>';
+$('caveat').textContent='주의: 색채 성향 지표는 각 톤에 미리 부여한 일반적 색채 특성과 사용자의 별점을 결합한 참고용 추정치입니다. 전문 진단에서 측정하는 피부의 실제 반응값은 아닙니다. 화면 색 재현, 조명, 메이크업, 주변색에 따라 결과가 달라질 수 있습니다. 염색 색상 역시 방향 제안이므로 실제 모발 색과 탈색 이력을 고려하세요.';
+$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth'})
+}
 $('editBtn').onclick=()=>{$('result').classList.add('hidden');$('stage').scrollIntoView({behavior:'smooth'})};$('restartBtn').onclick=()=>{if(confirm('모든 별점 기록을 삭제하고 처음부터 시작할까요?')){ratings={};save();current=0;$('result').classList.add('hidden');renderStage();drawPalette();window.scrollTo({top:0,behavior:'smooth'})}};
 drawFilters();renderStage();drawPalette();
 </script>
