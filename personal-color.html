@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3ef">
+<title>COLOR DRAPE — 퍼스널컬러 셀프 진단</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f7f3ef;--paper:#fffdfa;--ink:#292724;--muted:#89847e;--line:#e9e2da;--accent:#725d50;--soft:#eee7df;--shadow:0 12px 40px #55433112}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #b69b86;outline-offset:3px}.app{max-width:1080px;margin:auto;padding:26px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.brand{font-size:13px;letter-spacing:.19em;font-weight:700}.top small{color:var(--muted);font-size:12px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.06;letter-spacing:-.055em;margin:12px 0}.hero p{color:#77716b;line-height:1.8;font-size:14px;max-width:510px}.hero-art{height:220px;border-radius:22px;background:linear-gradient(125deg,#f0d6ba,#e6c7c2 34%,#c7d0ce 68%,#d5c9de);position:relative;overflow:hidden}.hero-art:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffffa8;border-radius:50%;left:calc(50% - 105px);top:5px}.hero-art:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #ffffffa8;border-radius:50%;left:calc(50% - 70px);top:40px}.art-label{position:absolute;bottom:18px;left:20px;color:#fff;font-size:11px;letter-spacing:.15em;font-weight:700;text-shadow:0 1px 6px #0003}.notice{background:#f0eae3;border:1px solid #e6ddd3;border-radius:13px;padding:13px 16px;color:#6e6258;font-size:12px;line-height:1.65;margin:22px 0 24px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{border:1px solid var(--line);background:var(--paper);padding:8px 13px;border-radius:30px;color:#77716b;font-size:12px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 0 14px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.03em}.section-head span{font-size:12px;color:var(--muted)}.palette{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}.swatch{position:relative;border:1px solid #0000000c;border-radius:11px;overflow:hidden;background:var(--paper);padding:0;text-align:left;min-width:0;transition:.18s}.swatch:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.swatch.selected{outline:3px solid var(--ink);outline-offset:2px}.swatch-color{height:76px;display:block;position:relative}.swatch.selected .swatch-color:after{content:'↑ 선택됨';position:absolute;inset:auto 0 0;background:#0008;color:white;text-align:center;font-size:10px;padding:4px}.swatch-meta{display:block;padding:7px 7px 8px}.swatch-name{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.swatch-group{display:block;font-size:9px;color:var(--muted);margin-top:3px}.swatch-rating{font-size:10px;color:#a47c45;margin-top:4px;min-height:12px}.stage{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:22px 0}.stage-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.progress{height:4px;background:#eee9e3;border-radius:8px;margin:13px 0 20px;overflow:hidden}.progress i{display:block;height:100%;background:#907a69;width:0;transition:width .2s}.focus{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.focus-color{height:210px;border-radius:15px;position:relative;overflow:hidden;display:grid;place-items:center}.focus-color .next-overlay{position:absolute;right:12px;bottom:12px;border:1px solid #ffffff80;background:#ffffff70;backdrop-filter:blur(8px);color:#292724;border-radius:30px;padding:10px 15px;font-size:12px;font-weight:700}.focus-info h3{font-size:22px;margin:0 0 6px}.focus-info p{font-size:12px;color:var(--muted);margin:0 0 16px}.stars{display:flex;gap:6px;margin:12px 0}.star{font-size:28px;line-height:1;border:0;background:none;color:#d9d2ca;padding:2px}.star.on{color:#c18d48}.rating-label{font-size:12px;color:#766b60;min-height:18px}.stage-actions{display:flex;gap:8px;margin-top:18px}.primary,.secondary{border:0;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:700}.primary{background:var(--ink);color:white;flex:1}.secondary{background:var(--soft);color:#554b43}.primary:disabled{opacity:.35;cursor:not-allowed}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:13px 0 0}.hidden{display:none!important}.result{margin-top:30px}.result-hero{background:#e9e0d7;border-radius:20px;padding:26px}.result-hero h2{font-size:32px;margin:8px 0}.result-hero p{color:#6d6259;font-size:13px;line-height:1.7;max-width:700px}.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.score-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px}.score-card b{font-size:21px;display:block}.score-card span{font-size:11px;color:var(--muted)}.result-block{margin:25px 0}.result-block h3{font-size:16px;margin:0 0 12px}.result-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.result-color{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}.result-color i{display:block;height:55px}.result-color span{display:block;font-size:10px;padding:7px}.rank-list{display:grid;gap:8px}.rank{display:grid;grid-template-columns:100px 1fr 42px;gap:10px;align-items:center;font-size:12px}.bar{height:8px;border-radius:9px;background:#eee9e3;overflow:hidden}.bar i{height:100%;display:block;background:#9a8170;border-radius:9px}.muted-copy{font-size:12px;color:var(--muted);line-height:1.7}.footer-actions{display:flex;gap:8px;margin:28px 0}.footer-actions button{flex:1}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:700px){.app{padding:20px 14px 50px}.hero{grid-template-columns:1fr;gap:8px}.hero-art{height:125px}.palette{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.swatch-color{height:62px}.focus{grid-template-columns:1fr}.focus-color{height:190px}.score-grid{grid-template-columns:repeat(2,1fr)}.result-swatches{grid-template-columns:repeat(3,1fr)}.top{margin-bottom:22px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">COLOR DRAPE <span style="color:#b7a89b">/</span> SELF TEST</div><small>PERSONAL COLOR STUDIO</small></header>
+<section class="hero"><div><div class="eyebrow">FIND YOUR COLOR BALANCE</div><h1>나에게 어울리는<br>색을 찾아보세요.</h1><p>얼굴 아래에 다양한 색을 대보는 드레이핑 과정을 화면으로 옮겼어요. 색을 하나씩 비교하고, 얼굴이 맑고 생기 있어 보이는 정도를 별점으로 기록해 보세요.</p></div><div class="hero-art"><span class="art-label">TONE · VALUE · CHROMA</span></div></section>
+<div class="notice">진단 전 팁: 화면 밝기와 색온도를 고정하고, 가능하면 밝은 자연광에서 민낯 또는 평소와 비슷한 메이크업 상태로 비교하세요. 기기마다 색 표현이 달라 실제 천 진단과 결과가 다를 수 있습니다. 이 테스트는 참고용 셀프 평가이며 전문 진단을 대체하지 않습니다.</div>
+<div class="section-head"><h2>01. 컬러 드레이핑</h2><span id="countLabel">0 / 72 평가 완료</span></div>
+<div class="toolbar" id="filters"></div>
+<section class="stage" id="stage">
+<div class="stage-top"><span id="stepLabel">COLOR 01</span><span id="ratedLabel">아직 평가하지 않았어요</span></div>
+<div class="progress"><i id="progressBar"></i></div>
+<div class="focus"><div class="focus-color" id="focusColor"><button class="next-overlay" id="nextOverlay">다음 색 →</button></div><div class="focus-info"><div class="eyebrow" id="focusGroup">SPRING BRIGHT</div><h3 id="focusName">코랄 핑크</h3><p id="focusHex">#F08078</p><div class="eyebrow">이 색을 얼굴 아래에 댔을 때</div><div class="stars" id="stars" role="group" aria-label="어울리는 정도 별점"></div><div class="rating-label" id="ratingLabel">별점을 선택해 주세요.</div><div class="stage-actions"><button class="secondary" id="prevBtn">← 이전</button><button class="primary" id="nextBtn">다음 색 보기 →</button></div><p class="hint">1점: 안색이 칙칙하거나 단점이 도드라짐 · 3점: 무난함 · 5점: 피부가 맑고 균일해 보이며 이목구비가 살아남</p></div></div>
+</section>
+<div class="section-head"><h2>전체 색상표</h2><span>색을 누르면 위에 크게 표시돼요</span></div>
+<div id="palette"></div>
+<section class="result hidden" id="result">
+<div class="result-hero"><div class="eyebrow">YOUR COLOR PROFILE</div><h2 id="resultTitle">진단 결과</h2><p id="resultDesc"></p></div>
+<div class="score-grid" id="scoreGrid"></div>
+<div class="result-block"><h3>잘 어울리는 옷 색상</h3><div class="result-swatches" id="clothes"></div></div>
+<div class="result-block"><h3>추천 염색 색상</h3><div class="result-swatches" id="hair"></div></div>
+<div class="result-block"><h3>상대적으로 피하면 좋은 색상</h3><div class="result-swatches" id="avoid"></div></div>
+<div class="result-block"><h3>톤별 평가 점수</h3><div class="rank-list" id="rankList"></div></div>
+<p class="muted-copy" id="caveat"></p>
+<div class="footer-actions"><button class="secondary" id="editBtn">평가 수정하기</button><button class="primary" id="restartBtn">처음부터 다시</button></div>
+</section>
+</main>
+<script>
+const groups=[
+{name:'봄 라이트',en:'SPRING LIGHT',season:'봄',desc:'밝고 부드러운 웜톤',colors:[['피치 베이지','#F3C6A5'],['살구','#F4A77D'],['라이트 코랄','#F28E83'],['밀크티','#DDBB9A'],['버터 옐로','#F5D77E'],['라이트 민트','#B9D8B5'],['아쿠아','#9FD5CE'],['웜 아이보리','#F5E8CF']]},
+{name:'봄 브라이트',en:'SPRING BRIGHT',season:'봄',desc:'맑고 선명한 웜톤',colors:[['코랄 핑크','#F16F68'],['토마토 레드','#E94E3D'],['피치 오렌지','#F58B4B'],['선샤인 옐로','#F5D12E'],['애플 그린','#8FC64A'],['클리어 민트','#54C6A5'],['터쿼이즈','#28B9B4'],['웜 핑크','#F27A9B']]},
+{name:'여름 라이트',en:'SUMMER LIGHT',season:'여름',desc:'밝고 차분한 쿨톤',colors:[['파우더 핑크','#E9C4D0'],['라일락','#CDBDE3'],['페리윙클','#B9C6E5'],['스카이 블루','#B5D5E8'],['쿨 민트','#B9D8D1'],['로즈 베이지','#D7B5B5'],['소프트 레몬','#E9E3B5'],['라이트 그레이','#D6D7D9']]},
+{name:'여름 뮤트',en:'SUMMER MUTED',season:'여름',desc:'회기가 섞인 부드러운 쿨톤',colors:[['더스티 로즈','#B9828E'],['모브','#A88DAB'],['그레이 블루','#879DB4'],['세이지','#A8B6A3'],['쿨 토프','#A99D9C'],['플럼 로즈','#9D778C'],['스모키 라벤더','#AAA3BE'],['소프트 네이비','#66758B']]},
+{name:'가을 라이트',en:'AUTUMN LIGHT',season:'가을',desc:'따뜻하고 부드러운 웜톤',colors:[['샌드 베이지','#D9B995'],['카멜 라이트','#C99B6C'],['살몬','#D9856F'],['테라코타 라이트','#C77F65'],['머스터드 라이트','#D8B65F'],['올리브 라이트','#A9A66B'],['웜 세이지','#A7AA83'],['크림','#E9D8B8']]},
+{name:'가을 뮤트',en:'AUTUMN MUTED',season:'가을',desc:'탁하고 깊이감 있는 웜톤',colors:[['로즈 브라운','#A86F63'],['모카','#8C6B59'],['올리브','#77794A'],['카키','#77765A'],['시나몬','#A65F43'],['머스터드','#B18A36'],['웜 그레이','#8D8276'],['딥 베이지','#A58B73']]},
+{name:'가을 딥',en:'AUTUMN DEEP',season:'가을',desc:'짙고 풍부한 웜톤',colors:[['버건디 브라운','#713D3B'],['초콜릿','#51352D'],['다크 카멜','#895B36'],['포레스트 올리브','#4F5632'],['브릭 레드','#934535'],['딥 머스터드','#98742A'],['피콕 그린','#205B51'],['다크 틸','#24545A']]},
+{name:'겨울 브라이트',en:'WINTER BRIGHT',season:'겨울',desc:'차갑고 선명한 고채도',colors:[['퓨어 핑크','#F00083'],['마젠타','#C90072'],['체리 레드','#D20A36'],['로열 블루','#2448C8'],['아이스 블루','#9BC9F2'],['에메랄드','#008D70'],['바이올렛','#713BC1'],['클리어 레드','#E71932']]},
+{name:'겨울 딥',en:'WINTER DEEP',season:'겨울',desc:'차갑고 어두운 고대비',colors:[['와인','#64213F'],['플럼','#4E285B'],['잉크 네이비','#1D2D4E'],['블랙 체리','#4B172B'],['딥 에메랄드','#07594D'],['딥 퍼플','#39245F'],['쿨 차콜','#34363D'],['블루 레드','#A90E2C']]},
+{name:'뉴트럴',en:'NEUTRAL',season:'중립',desc:'웜·쿨 성향이 강하지 않은 색',colors:[['그레이지','#B8ADA1'],['토프','#9A897B'],['로즈 브라운','#A77D78'],['스톤 블루','#84949B'],['소프트 카키','#92947B'],['샴페인','#D9C6A3'],['더스티 틸','#648A86'],['미디엄 브라운','#806B5A']]},
+{name:'화이트·블랙·그레이',en:'ACHROMATIC',season:'무채색',desc:'명도와 대비를 확인하는 무채색',colors:[['퓨어 화이트','#FFFFFF'],['오프화이트','#F2EFE9'],['라이트 그레이','#D0D0D0'],['미디엄 그레이','#929292'],['차콜','#454545'],['퓨어 블랙','#111111'],['쿨 실버','#BFC5CC'],['웜 그레이','#A69D93']]}
+];
+const all=groups.flatMap((g,gi)=>g.colors.map((c,ci)=>({id:gi+'-'+ci,name:c[0],hex:c[1],group:g.name,en:g.en,season:g.season,desc:g.desc,gi,ci})));
+let ratings=JSON.parse(localStorage.getItem('colorDrapeRatings')||'{}'),current=0,filter='전체';
+const $=id=>document.getElementById(id);
+const labels=['','전혀 안 어울림','조금 안 어울림','보통','잘 어울림','매우 잘 어울림'];
+function save(){localStorage.setItem('colorDrapeRatings',JSON.stringify(ratings))}
+function score(item){return ratings[item.id]||0}
+function drawFilters(){const names=['전체',...groups.map(g=>g.name)];$('filters').innerHTML=names.map(n=>'<button class="chip '+(filter===n?'active':'')+'" data-filter="'+n+'">'+n+'</button>').join('');document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;drawFilters();drawPalette()})}
+function drawPalette(){let list=filter==='전체'?all:all.filter(x=>x.group===filter);$('palette').innerHTML='<div class="palette">'+list.map(x=>'<button class="swatch '+(all[current].id===x.id?'selected':'')+'" data-id="'+x.id+'"><i class="swatch-color" style="background:'+x.hex+'"></i><span class="swatch-meta"><b class="swatch-name">'+x.name+'</b><small class="swatch-group">'+x.group+'</small><small class="swatch-rating">'+(score(x)?'★'.repeat(score(x))+'☆'.repeat(5-score(x)):'미평가')+'</small></span></button>').join('')+'</div>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>select(all.findIndex(x=>x.id===b.dataset.id)))}
+function select(i){current=(i+all.length)%all.length;renderStage();drawPalette()}
+function renderStage(){let x=all[current],r=score(x);$('focusColor').style.background=x.hex;$('focusName').textContent=x.name;$('focusGroup').textContent=x.en;$('focusHex').textContent=x.hex+' · '+x.desc;$('stepLabel').textContent='COLOR '+String(current+1).padStart(2,'0')+' / '+all.length;$('ratedLabel').textContent=r? r+'점 평가 완료':'아직 평가하지 않았어요';$('progressBar').style.width=(Object.keys(ratings).length/all.length*100)+'%';$('countLabel').textContent=Object.keys(ratings).length+' / '+all.length+' 평가 완료';$('stars').innerHTML=[1,2,3,4,5].map(n=>'<button class="star '+(n<=r?'on':'')+'" data-star="'+n+'" aria-label="'+n+'점">★</button>').join('');document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{ratings[x.id]=Number(b.dataset.star);save();renderStage();drawPalette();});$('ratingLabel').textContent=r?labels[r]:'별점을 선택해 주세요.';$('prevBtn').disabled=current===0}
+$('prevBtn').onclick=()=>select(current-1);$('nextBtn').onclick=$('nextOverlay').onclick=()=>{if(current<all.length-1)select(current+1);else showResult()};
+function avg(items){let vals=items.map(score).filter(Boolean);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0}
+function groupScores(){return groups.map((g,i)=>({g,score:avg(all.filter(x=>x.gi===i)),count:all.filter(x=>x.gi===i&&score(x)).length})).filter(x=>x.count).sort((a,b)=>b.score-a.score)}
+function resultColor(x){return '<div class="result-color"><i style="background:'+x.hex+'"></i><span>'+x.name+'</span></div>'}
+function showResult(){
+let ranked=groupScores();
+if(!ranked.length){alert('먼저 색상에 별점을 매겨 주세요.');return}
+let top=ranked[0],second=ranked[1],bestSeason=top.g.season;
+let high=all.filter(x=>score(x)>=4).sort((a,b)=>score(b)-score(a));
+let low=all.filter(x=>score(x)>0&&score(x)<=2).sort((a,b)=>score(a)-score(b));
+let best=all.filter(x=>x.gi===groups.indexOf(top.g)).sort((a,b)=>score(b)-score(a));
+let clothes=(high.length?high:best).slice(0,6);
+let hairMap={'봄':['허니 브라운','골드 브라운','피치 브라운','라이트 카퍼'],'여름':['애쉬 브라운','로즈 브라운','쿨 베이지','모브 브라운'],'가을':['초코 브라운','카멜 브라운','시나몬 브라운','올리브 브라운'],'겨울':['블루 블랙','쿨 다크 브라운','플럼 브라운','버건디'],'중립':['내추럴 브라운','그레이지 브라운','소프트 초코','뉴트럴 베이지'],'무채색':['내추럴 블랙','쿨 다크 브라운','애쉬 블랙','차콜 브라운']};
+let hairHex={'봄':['#B77A42','#9A613B','#C18A61','#B86C45'],'여름':['#806B68','#9A6C76','#B19B8A','#786477'],'가을':['#65432F','#8A5938','#A65F3C','#656044'],'겨울':['#171A22','#3E302F','#593D52','#632D3D'],'중립':['#76513A','#96857B','#60493C','#A68C78'],'무채색':['#1C1A19','#413633','#393B3D','#59483F']};
+let family=['봄','여름','가을','겨울'].includes(bestSeason)?bestSeason:(bestSeason==='무채색'?'무채색':'중립');
+let hair=(hairMap[family]||hairMap['중립']).map((n,i)=>({name:n,hex:hairHex[family][i]}));
+const profile={'봄 라이트':[0.9,0.9,0.45,0.2,0.25],'봄 브라이트':[0.9,0.7,0.95,0.25,0.8],'여름 라이트':[-0.9,0.95,0.35,0.15,0.25],'여름 뮤트':[-0.85,0.5,-0.65,0.45,0.25],'가을 라이트':[0.9,0.7,-0.35,0.3,0.3],'가을 뮤트':[0.9,0.35,-0.85,0.65,0.35],'가을 딥':[0.85,-0.75,0.25,0.95,0.7],'겨울 브라이트':[-0.95,0.45,0.95,0.65,0.95],'겨울 딥':[-0.9,-0.8,0.5,0.95,0.95],'뉴트럴':[0,0.5,-0.15,0.4,0.35],'화이트·블랙·그레이':[0,0,0,0.4,0.95]};
+let axes=[0,0,0,0,0],weight=0;
+ranked.forEach(({g,score:s,count})=>{let p=profile[g.name];if(!p)return;let w=count*s;weight+=w;p.forEach((v,i)=>axes[i]+=v*w)});
+axes=axes.map(v=>weight?Math.round((v/weight+1)*50):50);
+let axisNames=['웜 성향','밝은 색 선호','선명한 색 선호','깊은 색 선호','강한 대비 선호'];
+let axisText=axes.map((v,i)=>axisNames[i]+' '+v+'%').join(' · ');
+$('resultTitle').textContent=top.g.name+' 계열이 가장 높은 평가를 받았어요';
+$('resultDesc').textContent='평가한 '+Object.keys(ratings).length+'개 색상에서 '+top.g.name+' 평균 '+top.score.toFixed(1)+'점으로 가장 높았습니다. '+(second?'다음 후보는 '+second.g.name+'('+second.score.toFixed(1)+'점)입니다.':'다른 톤의 평가 데이터가 아직 적습니다.')+' 색상군별 평균 점수에 각 톤의 색채 특성을 반영해 성향도 함께 계산했어요.';
+$('scoreGrid').innerHTML=[['최고 톤',top.g.name],['평균 점수',top.score.toFixed(1)+'/5'],...axisNames.slice(0,2).map((n,i)=>[n,axes[i]+'%'])].map(a=>'<div class="score-card"><b>'+a[1]+'</b><span>'+a[0]+'</span></div>').join('');
+$('clothes').innerHTML=clothes.map(resultColor).join('')||'<p>추천할 평가 데이터가 부족해요.</p>';
+$('hair').innerHTML=hair.map(x=>'<div class="result-color"><i style="background:'+x.hex+'"></i><span>'+x.name+'</span></div>').join('');
+$('avoid').innerHTML=low.slice(0,6).map(resultColor).join('')||'<p class="muted-copy">낮은 점수로 평가한 색이 없어요.</p>';
+$('rankList').innerHTML=ranked.map(x=>'<div class="rank"><span>'+x.g.name+'</span><div class="bar"><i style="width:'+(x.score/5*100)+'%"></i></div><b>'+x.score.toFixed(1)+'</b></div>').join('')+'<div class="muted-copy" style="margin-top:12px"><b>색채 성향 지표</b><br>'+axisText+'</div>';
+$('caveat').textContent='주의: 색채 성향 지표는 각 톤에 미리 부여한 일반적 색채 특성과 사용자의 별점을 결합한 참고용 추정치입니다. 전문 진단에서 측정하는 피부의 실제 반응값은 아닙니다. 화면 색 재현, 조명, 메이크업, 주변색에 따라 결과가 달라질 수 있습니다. 염색 색상 역시 방향 제안이므로 실제 모발 색과 탈색 이력을 고려하세요.';
+$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth'})
+}
+$('editBtn').onclick=()=>{$('result').classList.add('hidden');$('stage').scrollIntoView({behavior:'smooth'})};$('restartBtn').onclick=()=>{if(confirm('모든 별점 기록을 삭제하고 처음부터 시작할까요?')){ratings={};save();current=0;$('result').classList.add('hidden');renderStage();drawPalette();window.scrollTo({top:0,behavior:'smooth'})}};
+drawFilters();renderStage();drawPalette();
+</script>
+</body></html>
